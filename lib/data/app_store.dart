@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../models/clothing_item.dart';
 import '../models/outfit.dart';
+import '../models/user_profile.dart';
 import '../models/weather_info.dart';
 import 'mock_data.dart';
 
@@ -20,6 +21,9 @@ class AppStore extends ChangeNotifier {
 
   ThemeMode themeMode = ThemeMode.light;
   String defaultCity = 'Çorum';
+
+  // Kullanıcı profili: ad, stil ve renk tercihleri (Aşama 1'de bellekte).
+  UserProfile profile = const UserProfile();
 
   List<ClothingItem> get items => List.unmodifiable(_items);
   List<Outfit> get savedOutfits => List.unmodifiable(_savedOutfits);
@@ -42,6 +46,12 @@ class AppStore extends ChangeNotifier {
   // Varsayılan şehri değiştirir; hava kartı buna göre yenilenir.
   void setDefaultCity(String city) {
     defaultCity = city;
+    notifyListeners();
+  }
+
+  // Profili günceller; kombin önerisi yeni tercihlere göre yenilenir.
+  void updateProfile(UserProfile updated) {
+    profile = updated;
     notifyListeners();
   }
 
