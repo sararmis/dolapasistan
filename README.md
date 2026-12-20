@@ -140,4 +140,4 @@ flutter pub get
 
 - [Flutter dokümantasyonu](https://docs.flutter.dev/)
 - [Material 3 tasarım rehberi](https://m3.material.io/)
-- **Yapay zekâ kullanımı:** Profil ve stil tercihleri özelliğinin geliştirilmesinde, derleme hatalarının çözümünde ve bu README'nin hazırlanmasında Claude (Anthropic) yapay zekâ asistanından yardım alınmıştır. Yapay zekâ ile yazılan commit'lerde `Co-Authored-By: Claude` satırı bulunur.
+- **Yapay zekâ kullanımı:** Proje kurulumu, temel arayüz, model/mock veri yapısı, gezinme, rapor güncellemeleri ve hata ayıklamada Cursor içindeki Grok/Composer asistanından yardım alınmıştır. Profil ve stil tercihleri özelliğinin geliştirilmesinde, derleme hatalarının çözümünde ve README'nin hazırlanmasında Claude (Anthropic) yapay zekâ asistanından yardım alınmıştır. Yapay zekâ ile yazılan commit'lerde `Co-Authored-By` satırı bulunur.
