@@ -24,8 +24,8 @@ Kıyafet seçimine her gün zaman harcayan öğrenciler ve çalışanlar; dolab�
 
 | Üye | GitHub | Sorumluluk alanı |
 | --- | --- | --- |
-| Eren Sararmış | [@sararmis](https://github.com/sararmis) | Arayüz ve ekranlar, ekranlar arası gezinme, örnek veriler, kombin öneri ekranı |
-| Ahmet Burak Özbay | [@burakozby](https://github.com/burakozby) | Kullanıcı profili ve stil tercihleri, form doğrulama, tercihe göre kombin puanlama (ColorMatcher), README |
+| Eren Sararmış | [@sararmis](https://github.com/sararmis) | Arayüz, modeller ve gezinme: proje kurulumu, ClothingItem/Outfit modelleri, örnek veriler, Bugünün Kombini, Dolabım, Kıyafet Detayı ve Kıyafet Ekle/Düzenle ekranları, NavigationBar ve Navigator geçişleri |
+| Ahmet Burak Özbay | [@burakozby](https://github.com/burakozby) | Dokümantasyon, ayarlar ve arayüz iyileştirme: README, Ayarlar ekranında Profil bölümü (Profilim ve profil formu), ColorMultiPicker ortak widget'ı, tercihe göre kombin puanlama (ColorMatcher), testler |
 
 Testler, hata düzeltme ve bileşenlerin birleştirilmesi grubun ortak sorumluluğundadır.
 
@@ -66,10 +66,10 @@ Aşama 1'de tüm veriler bellekte tutulan örnek verilerdir; uygulama kapatılı
 
 **Sonraki aşamalar için planlananlar**
 
-- REST API ile gerçek hava durumu verisi ve JSON dönüşümleri (`http`)
+- `http` ile [Open-Meteo](https://open-meteo.com/) REST API'den anlık hava durumu verisi ve JSON dönüşümleri (API anahtarı gerektirmez)
 - `provider` ile durum yönetimi
-- `shared_preferences` ile tema, şehir ve profil tercihlerinin kalıcı saklanması
-- `sqflite` ile dolap ve kayıtlı kombinlerin cihazda saklanması
+- `shared_preferences` ile tema, varsayılan şehir ve profil tercihlerinin kalıcı saklanması
+- `sqflite` ile kıyafet kayıtlarının ve kayıtlı kombinlerin yerel SQLite veritabanında saklanması
 
 ## Proje Yapısı
 
