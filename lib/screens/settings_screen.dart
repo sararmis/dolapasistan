@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import '../data/app_store.dart';
 import '../data/mock_data.dart';
 import '../models/outfit.dart';
+import '../models/user_profile.dart';
 import '../widgets/empty_state.dart';
+import 'profile_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -45,6 +47,7 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = AppScope.of(context);
     final outfits = store.savedOutfits;
+    final profile = store.profile;
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
@@ -54,6 +57,27 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
+          Text(
+            'Profil',
+            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.person_outline),
+              title: Text(profile.isEmpty ? 'Profil oluşturun' : profile.name),
+              subtitle: Text(
+                profile.isEmpty
+                    ? 'Adınızı ve renk tercihlerinizi ekleyin.'
+                    : 'Stil: ${profile.style.label}',
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
           Text(
             'Görünüm',
             style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
