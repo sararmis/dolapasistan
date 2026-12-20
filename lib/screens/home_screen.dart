@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import '../data/app_store.dart';
 import '../models/clothing_item.dart';
 import '../models/outfit.dart';
+import '../models/user_profile.dart';
 import '../models/weather_info.dart';
+import '../services/color_matcher.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/outfit_piece_card.dart';
 import '../widgets/weather_card.dart';
@@ -23,14 +25,11 @@ class _HomeScreenState extends State<HomeScreen> {
   int _suggestionSeed = 0;
   final Random _random = Random();
 
-  // Nötr renkler diğer birçok renkle uyumlu kabul edilir.
-  static const Set<String> _neutrals = {
-    'Siyah',
-    'Beyaz',
-    'Gri',
-    'Lacivert',
-    'Bej',
-  };
+  // Renk uyumunu ve profil tercihlerini puanlayan servis.
+  ColorMatcher _matcher = const ColorMatcher();
+
+  // Önerinin hangi profile göre üretildiği; profil değişince öneri yenilenir.
+  UserProfile? _profileForSuggestion;
 
   @override
   void didChangeDependencies() {
@@ -40,6 +39,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // Dolaptan kategori, mevsim ve renk uyumuna göre kombin üretir.
   Outfit? _buildSuggestion(AppStore store) {
+    _matcher = ColorMatcher(profile: store.profile);
+    _profileForSuggestion = store.profile;
     final weather = store.weather;
     final tops = _candidates(store, ClothingCategory.ust, weather);
     final bottoms = _candidates(store, ClothingCategory.alt, weather);
@@ -64,7 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
             top: top,
             bottom: bottom,
             shoes: shoe,
-            score: _pairScore(top, bottom) + _pairScore(bottom, shoe),
+            score: _matcher.outfitScore(top: top, bottom: bottom, shoes: shoe),
           ));
         }
       }
@@ -81,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ClothingItem? selectedOuter;
     if (weather.isCold && outerwear.isNotEmpty) {
       selectedOuter = outerwear.firstWhere(
-        (item) => _pairScore(bestTop, item) >= 1,
+        (item) => _matcher.pairScore(bestTop, item) >= 1,
         orElse: () => outerwear.first,
       );
     }
@@ -116,18 +117,10 @@ class _HomeScreenState extends State<HomeScreen> {
               item.season == preferredSeason || item.season == Season.mevsimlik,
         )
         .toList();
-    return matched.isNotEmpty ? matched : List<ClothingItem>.from(all);
-  }
-
-  // İki rengin kaba uyum puanını hesaplar.
-  int _pairScore(ClothingItem a, ClothingItem b) {
-    if (a.colorName == b.colorName) {
-      return 3;
-    }
-    if (_neutrals.contains(a.colorName) || _neutrals.contains(b.colorName)) {
-      return 2;
-    }
-    return 1;
+    // Profilde kaçınılan renkler, başka seçenek varsa adaylardan çıkarılır.
+    return _matcher.withoutAvoided(
+      matched.isNotEmpty ? matched : List<ClothingItem>.from(all),
+    );
   }
 
   // Yeni bir kombin üretip ekranı yeniler.
@@ -166,6 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // Şehir değişince veya silinen parça kalınca öneriyi yeniler.
     final suggestionStale = _suggested != null &&
         (_suggested!.weatherNote != weather.seasonAdvice ||
+            !identical(_profileForSuggestion, store.profile) ||
             store.findItem(_suggested!.top.id) == null ||
             store.findItem(_suggested!.bottom.id) == null ||
             store.findItem(_suggested!.shoes.id) == null);
